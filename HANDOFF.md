@@ -1,6 +1,6 @@
 # HANDOFF
 
-## Setup (for Claude Code): get the site live on GitHub Pages
+## Setup (for Claude Code): get the site live on GitHub Pages (DONE Nov 30, kept for reference)
 
 Do these in order from the repo root (this folder). Stop and tell Neil if a step fails.
 
@@ -25,6 +25,12 @@ Do these in order from the repo root (this folder). Stop and tell Neil if a step
 7. **Watch the deploy:** `gh run watch` (pick "Deploy to GitHub Pages"). If it failed because Pages wasn't ready, `gh run rerun --failed`.
 8. **Verify:** open https://neil-deshpande29.github.io and check both pages (About, Projects) load with styles.
 9. Tell Neil the live URL and update this file's Done section.
+
+## Done (Nov 30, 2026): site is live
+- Live at https://neil-deshpande29.github.io (About and Projects both load with styles, all three projects show).
+- Repo: https://github.com/Neil-Deshpande29/Neil-Deshpande29.github.io (public), Pages source set to GitHub Actions, first deploy succeeded in about 10 seconds.
+- Local copy: `~/Penn/Projects/neil-site`. Node 24.20 and npm 11 were used for the build check ("2 page(s) built").
+- Every push to `main` redeploys. GitHub shows a harmless warning that `actions/checkout@v4` and `actions/setup-node@v4` target Node 20; bump the action versions in `.github/workflows/deploy.yml` when newer ones are out.
 
 ## Done (Nov 29, 2026)
 - v1 of the site: About (quote hero with red car drawing, intro, Now, Before Penn) and Projects, newest first (CoT arithmetic, Rewire, smart grid research).
