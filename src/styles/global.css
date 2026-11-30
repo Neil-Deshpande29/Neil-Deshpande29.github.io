@@ -123,8 +123,8 @@ h2 { margin: 0; font: 400 20px/1.3 var(--sans); letter-spacing: -0.01em; color: 
 .hero {
   position: relative;
   margin: 0 40px 0 0;
-  min-height: 440px;
-  padding: 44px 48px 34px;
+  min-height: 295px;
+  padding: 30px 32px 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -147,7 +147,7 @@ h2 { margin: 0; font: 400 20px/1.3 var(--sans); letter-spacing: -0.01em; color: 
 .hero blockquote { margin: 0; }
 .hero blockquote p {
   max-width: 880px;
-  font: 400 clamp(40px, 6vw, 84px)/1 var(--sans);
+  font: 400 clamp(28px, 4vw, 56px)/1 var(--sans);
   letter-spacing: -0.04em;
   text-wrap: balance;
 }
@@ -159,7 +159,7 @@ h2 { margin: 0; font: 400 20px/1.3 var(--sans); letter-spacing: -0.01em; color: 
   font: 12px/1.4 var(--mono);
   color: rgba(247, 247, 245, 0.6);
 }
-.car { flex: none; width: clamp(170px, 30vw, 380px); height: auto; color: rgba(247, 247, 245, 0.5); }
+.car { flex: none; width: clamp(120px, 20vw, 255px); height: auto; color: rgba(247, 247, 245, 0.5); }
 .car .paint { fill: var(--red); stroke: none; }
 .car .shade { fill: rgba(0, 0, 0, 0.28); stroke: none; }
 .car .floor { fill: #2e2e2b; stroke: none; }
@@ -250,7 +250,7 @@ h2 { margin: 0; font: 400 20px/1.3 var(--sans); letter-spacing: -0.01em; color: 
   .row { grid-template-columns: 36px minmax(0, 1fr); }
   .wide { grid-column: 2; padding-right: 0; }
   .body { padding-right: 0; }
-  .hero { min-height: 320px; margin-right: 0; padding: 30px 26px 26px; }
+  .hero { min-height: 215px; margin-right: 0; padding: 22px 20px 20px; }
   .foot { padding-left: 36px; }
 }
 
@@ -261,7 +261,7 @@ h2 { margin: 0; font: 400 20px/1.3 var(--sans); letter-spacing: -0.01em; color: 
   .row.tight { margin-top: 48px; }
   .num { padding: 0 0 8px; }
   .wide { grid-column: 1; }
-  .hero { min-height: 280px; }
+  .hero { min-height: 190px; }
   .item { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .item .when { text-align: left; padding-top: 0; }
   .bar-row { grid-template-columns: 16px minmax(0, 1fr) 56px; }
