@@ -44,4 +44,4 @@ The rows under Now and Before Penn and the contact links live in `src/data/site.
 2. In the repo: Settings, Pages, Source: GitHub Actions.
 3. Every push to `main` builds and publishes to https://neil-deshpande29.github.io.
 
-Custom domain later: set `site` in `astro.config.mjs` to `https://neildeshpande.me`, add `public/CNAME` containing `neildeshpande.me`, and point the domain's DNS at GitHub Pages.
+Custom domain: https://neildeshpande.me (registered at Namecheap through the GitHub Student Developer Pack). `site` in `astro.config.mjs` is set to it, `public/CNAME` contains `neildeshpande.me`, and DNS at Namecheap points the apex at GitHub Pages and `www` at the apex. The old address https://neil-deshpande29.github.io redirects to it.

@@ -1,8 +1,10 @@
 import { defineConfig } from 'astro/config';
 
-// When the custom domain is live, change `site` to 'https://neildeshpande.me'
-// and add public/CNAME containing just: neildeshpande.me
+// Custom domain: neildeshpande.me (Namecheap, via the GitHub Student Developer Pack).
+// public/CNAME must contain just that domain. DNS lives at Namecheap: four A records on the
+// apex pointing at GitHub Pages (185.199.108.153, .109.153, .110.153, .111.153) and
+// a CNAME for www pointing at neildeshpande.me.
 export default defineConfig({
-  site: 'https://neil-deshpande29.github.io',
+  site: 'https://neildeshpande.me',
   build: { format: 'directory' },
 });

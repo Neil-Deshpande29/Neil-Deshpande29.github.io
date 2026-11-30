@@ -26,6 +26,10 @@ Do these in order from the repo root (this folder). Stop and tell Neil if a step
 8. **Verify:** open https://neil-deshpande29.github.io and check both pages (About, Projects) load with styles.
 9. Tell Neil the live URL and update this file's Done section.
 
+## Done (Nov 30, 2026): custom domain neildeshpande.me
+- Domain registered at Namecheap on 2026-11-16 (expires 2027-11-16) through the GitHub Student Developer Pack. DNS was already correct: four A records on the apex pointing at GitHub Pages and `www` CNAME to the apex.
+- Repo side: `site` in `astro.config.mjs` set to https://neildeshpande.me, `public/CNAME` added, custom domain set on the Pages settings, HTTPS enforced once GitHub issued the certificate.
+
 ## Done (Nov 30, 2026): site is live
 - Live at https://neil-deshpande29.github.io (About and Projects both load with styles, all three projects show).
 - Repo: https://github.com/Neil-Deshpande29/Neil-Deshpande29.github.io (public), Pages source set to GitHub Actions, first deploy succeeded in about 10 seconds.
@@ -38,7 +42,6 @@ Do these in order from the repo root (this folder). Stop and tell Neil if a step
 
 ## Next
 - Add Bible compression when it has a result (one markdown file in `src/content/projects/`).
-- Custom domain neildeshpande.me once registered: set `site` in `astro.config.mjs`, add `public/CNAME`, point DNS at GitHub Pages.
 - Maybe: a page per project, resume PDF link.
 
 ## Decisions
