@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import ResultTable from '../components/ResultTable.astro';
+import { getCollection, render } from 'astro:content';
+
+const entries = (await getCollection('projects', (p) => !p.data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const projects = await Promise.all(
+  entries.map(async (p) => ({ ...p, Content: (await render(p)).Content })),
+);
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<Base title="Projects | Neil Deshpande" current="projects">
+  <section class="row">
+    <p class="num">01</p>
+    <div class="body">
+      <h1>Projects</h1>
+      <p class="lede">Original research and what I've built at Penn so far. Each one links to its code or demo.</p>
+    </div>
+  </section>
+
+  {projects.map(({ id, data, Content }, i) => (
+    <section class="row">
+      <p class="num">{pad(i + 2)}</p>
+      <article class="body" id={id}>
+        <h2>{data.title}</h2>
+        <p class="meta">{data.meta.map((m) => <span>{m}</span>)}</p>
+        <div class="prose"><Content /></div>
+        {data.table && <ResultTable table={data.table} />}
+        {data.note && <p class="note">{data.note}</p>}
+        {data.links.length > 0 && (
+          <div class="actions">
+            {data.links.map((l) => (
+              <a class:list={['btn', { solid: l.primary }]} href={l.href}>{l.label}</a>
+            ))}
+          </div>
+        )}
+      </article>
+    </section>
+  ))}
+</Base>

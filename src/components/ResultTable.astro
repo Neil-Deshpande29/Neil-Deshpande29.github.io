@@ -1,0 +1,49 @@
+---
+// Draws a project's results panel. If every row has a `bar`, it is a bar chart;
+// otherwise it is a two-column list of label and value.
+interface Row {
+  label: string;
+  detail?: string;
+  value: string;
+  bar?: number;
+  highlight: boolean;
+}
+interface Props {
+  table: {
+    title: string;
+    link?: { label: string; href: string };
+    note?: string;
+    rows: Row[];
+  };
+}
+const { table } = Astro.props;
+const isBars = table.rows.every((r) => typeof r.bar === 'number');
+---
+<div class="table">
+  <div class="table-head">
+    <p class="table-title">{table.title}</p>
+    {table.link && <a class="table-link" href={table.link.href}>{table.link.label}</a>}
+  </div>
+  {isBars
+    ? table.rows.map((r, i) => (
+        <div class="bar-row">
+          <span class="rank">{i + 1}</span>
+          <span class="label">
+            {r.label} {r.detail && <span class="detail">{r.detail}</span>}
+          </span>
+          <span class="track" aria-hidden="true">
+            <span class:list={['fill', { off: !r.highlight }]} style={`width:${r.bar}%`}></span>
+          </span>
+          <span class="pct">{r.value}</span>
+        </div>
+      ))
+    : table.rows.map((r) => (
+        <div class="kv">
+          <span>
+            {r.label} {r.detail && <span class="detail">{r.detail}</span>}
+          </span>
+          <span class="value">{r.value}</span>
+        </div>
+      ))}
+  {table.note && <p class="table-note">{table.note}</p>}
+</div>

@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, now, before } from '../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title={site.name} current="about">
+  <section class="row">
+    <p class="num">01</p>
+    <figure class="wide hero">
+      <span class="mark tl" aria-hidden="true"></span>
+      <span class="mark tr" aria-hidden="true"></span>
+      <span class="mark bl" aria-hidden="true"></span>
+      <span class="mark br" aria-hidden="true"></span>
+      <blockquote>
+        <p>“Shoot for the stars, so if you fall you land on a cloud.”</p>
+      </blockquote>
+      <figcaption>
+        <span>Kanye West</span>
+        <svg class="car" viewBox="0 0 600 160" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 151H592" stroke-dasharray="2 6" opacity=".6" />
+          <path class="dark" d="M58 96L84 112" />
+          <path class="paint" d="M30 52H62V100H30Z" />
+          <path class="line" d="M34 62Q48 56 60 60M34 73Q50 67 61 71" />
+          <circle class="helmet" cx="300" cy="78" r="9" />
+          <path class="visor" d="M295 76H308" />
+          <path class="paint" d="M60 112C120 104 190 92 250 66L270 56L280 58L284 80Q300 89 330 86C380 92 450 108 528 124L532 129Q520 132 500 131L470 132L420 136L92 136L60 124Z" />
+          <path class="shade" d="M170 124C210 104 260 100 312 104Q336 108 352 134L352 136L170 136Z" />
+          <path class="floor" d="M92 136H470V140H98Z" />
+          <path class="line" d="M276 70Q302 60 340 78M338 77L344 90" />
+          <path class="paint" d="M478 138H566V146H482Z" />
+          <path class="line" d="M486 134Q520 128 562 131" />
+          <path class="dark" d="M505 130L512 138" />
+          <path class="line" d="M442 122L392 112M442 122L392 130M122 120L170 110M122 120L170 130" />
+          <circle class="tire" cx="122" cy="120" r="30" />
+          <circle class="rim" cx="122" cy="120" r="17" />
+          <circle class="rim" cx="122" cy="120" r="3" />
+          <circle class="tire" cx="442" cy="122" r="28" />
+          <circle class="rim" cx="442" cy="122" r="16" />
+          <circle class="rim" cx="442" cy="122" r="3" />
+        </svg>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="row tight">
+    <p class="num">02</p>
+    <div class="body">
+      <h1>I'm Neil, a computer science and math student at Penn.</h1>
+      <p class="lede">I'm in VIPER, Penn's energy research program, and I'm into machine learning and making AI cheaper to run.</p>
+      <div class="actions">
+        <a class="btn solid" href={`${base}/projects/`}>View projects</a>
+        <a class="btn" href={site.github}>GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="row">
+    <p class="num">03</p>
+    <div class="wide">
+      <h2 class="list-title">Now</h2>
+      <div class="items">
+        {now.map((r) => (
+          <div class="item">
+            <p class="who">{r.who}</p>
+            <p>{r.what}</p>
+            <p class="when">{r.when}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="row tight">
+    <p class="num">04</p>
+    <div class="wide">
+      <h2 class="list-title">Before Penn</h2>
+      <div class="items">
+        {before.map((r) => (
+          <div class="item">
+            <p class="who">{r.who}</p>
+            <p>{r.what}</p>
+            <p class="when">{r.when}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
