@@ -28,7 +28,9 @@ Do these in order from the repo root (this folder). Stop and tell Neil if a step
 
 ## Done (Nov 30, 2026): custom domain neildeshpande.me
 - Domain registered at Namecheap on 2026-11-16 (expires 2027-11-16) through the GitHub Student Developer Pack. DNS was already correct: four A records on the apex pointing at GitHub Pages and `www` CNAME to the apex.
-- Repo side: `site` in `astro.config.mjs` set to https://neildeshpande.me, `public/CNAME` added, custom domain set on the Pages settings, HTTPS enforced once GitHub issued the certificate.
+- Repo side: `site` in `astro.config.mjs` set to https://neildeshpande.me, `public/CNAME` added, custom domain set on the Pages settings. GitHub issued the certificate (state approved, expires 2027-02-28, renews automatically) and "Enforce HTTPS" is on.
+- Checked: https://neildeshpande.me/ and /projects/ load over HTTPS, http://www.neildeshpande.me redirects to the apex, and the old https://neil-deshpande29.github.io redirects to https://neildeshpande.me.
+- Known gap: **https://www.neildeshpande.me shows a certificate warning.** The certificate covers only neildeshpande.me. The `www` CNAME at Namecheap points at `neildeshpande.me.`; GitHub's recommended target is `neil-deshpande29.github.io.`. Fix at Namecheap (Domain List, Manage, Advanced DNS): edit the `www` CNAME record's value to `neil-deshpande29.github.io.`, then re-save the custom domain in the repo's Pages settings (or run `gh api -X PUT repos/Neil-Deshpande29/Neil-Deshpande29.github.io/pages -f cname=neildeshpande.me`) so GitHub reissues the certificate including www.
 
 ## Done (Nov 30, 2026): site is live
 - Live at https://neil-deshpande29.github.io (About and Projects both load with styles, all three projects show).
